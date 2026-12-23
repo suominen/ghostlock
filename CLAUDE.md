@@ -340,12 +340,12 @@ alone and don't commit at all — don't bump `lastmod`, don't insert
 
 ## Build environment
 
-- Hugo extended **≥ 0.146.0** (PaperMod's minimum).  Debian apt is too old.
+- Hugo extended **≥ 0.158.0** (PaperMod's minimum).  Debian apt is too old.
 - Go (any recent version) — needed for Hugo Modules to pull PaperMod.
 - The Nix flake provides both: `nix develop` (or just `cd` in if direnv is
   set up).
 - On this host `nix` is **not** available (Debian, no nixpkgs installed) —
-  don't try `nix develop`.  Hugo ≥ 0.146 is at `/usr/local/bin/hugo`, so
+  don't try `nix develop`.  Hugo ≥ 0.158 is at `~/go/bin/hugo`, so
   plain `make build` / `make dist` work directly.
 
 ## Auto-update worktree
@@ -792,13 +792,6 @@ several distro sites are JS-rendered SPAs that don't render via WebFetch.
 - **7.0.y got the fix before EOL.**  Unlike some backports, `7.0.4` carries
   it; `7.0.14` is EOL but still fixed.  5.15.y and 5.10.y are in-window and
   had **no** backport at seed — watch them.
-
-## Known harmless warnings during build
-
-PaperMod's templates still call `.Language.LanguageDirection` and
-`.Language.LanguageCode`, which Hugo deprecated in 0.158.0.  The build emits
-`WARN deprecated:` lines for both.  Upstream theme issue — don't try to fix
-it in this repo.
 
 ## License
 
